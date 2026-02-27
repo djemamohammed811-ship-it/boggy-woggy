@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Secret Letter</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+
+body{
+margin:0;
+font-family:system-ui;
+background:linear-gradient(#ffe6ef,#ffd2e3);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+}
+
+.card{
+
+width:420px;
+max-width:95vw;
+
+background:white;
+border-radius:25px;
+
+padding:30px;
+text-align:center;
+
+box-shadow:0 20px 50px rgba(0,0,0,.15);
+
+}
+
+h1{
+font-size:24px;
+margin-bottom:10px;
+}
+
+.penguin{
+
+font-size:80px;
+margin-bottom:10px;
+
+}
+
+input{
+
+padding:14px;
+
+font-size:18px;
+
+border-radius:10px;
+
+border:2px solid #ff6a9c;
+
+width:180px;
+
+text-align:center;
+
+}
+
+button{
+
+margin-top:12px;
+
+padding:12px 25px;
+
+font-size:18px;
+
+border-radius:20px;
+
+border:none;
+
+background:#ff4d7d;
+
+color:white;
+
+cursor:pointer;
+
+font-weight:bold;
+
+}
+
+button:hover{
+
+background:#ff2d6a;
+
+}
+
+
+.letter{
+
+display:none;
+
+margin-top:20px;
+
+animation:open .7s ease;
+
+}
+
+@keyframes open{
+
+from{
+transform:scale(.8);
+opacity:0;
+}
+
+to{
+transform:scale(1);
+opacity:1;
+}
+
+}
+
+
+.envelope{
+
+width:260px;
+height:160px;
+
+background:#ff9ab7;
+
+margin:auto;
+
+border-radius:12px;
+
+position:relative;
+
+cursor:pointer;
+
+}
+
+.envelope:before{
+
+content:"";
+
+position:absolute;
+
+top:-80px;
+left:0;
+
+border-left:130px solid transparent;
+border-right:130px solid transparent;
+border-bottom:80px solid #ff7da5;
+
+}
+
+
+
+.paper{
+
+display:none;
+
+background:#fffafc;
+
+margin-top:20px;
+
+padding:25px;
+
+border-radius:20px;
+
+box-shadow:0 10px 30px rgba(0,0,0,.1);
+
+text-align:left;
+
+line-height:1.7;
+
+font-size:16px;
+
+}
+
+.signature{
+
+margin-top:20px;
+font-style:italic;
+
+text-align:right;
+
+font-size:18px;
+
+color:#ff2d6a;
+
+}
+
+
+.error{
+
+color:red;
+
+margin-top:10px;
+
+display:none;
+
+}
+
+canvas{
+
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="card">
+
+<div class="penguin">🐧</div>
+
+<h1>Sihem…</h1>
+
+<p><b>Iceberg asks:</b></p>
+
+<p>What is Mohamed's special number?</p>
+
+
+<input id="numberInput" placeholder="Enter number">
+
+<br>
+
+<button onclick="checkNumber()">
+Open the Secret Letter 💌
+</button>
+
+<div class="error" id="error">
+Hmm… Iceberg says that's not the number 😢
+</div>
+
+
+<div class="letter" id="letterBox">
+
+<div class="envelope" onclick="openLetter()">
+</div>
+
+<p>Tap the envelope to open it</p>
+
+</div>
+
+
+
+<div class="paper" id="paper">
+
+<h2>💌 A Letter From Iceberg</h2>
+
+<p>
+
+Hi sugarpie,
+
+It's me… Iceberg 🐧
+
+I couldn't keep these words inside my little heart any longer.
+
+Sometimes I wonder what I did right in my life to deserve you.  
+Out of billions of people in this world… somehow you became **my miracle.**
+
+You are the calm in my storms and the warmth in my coldest days.
+
+You are the reason I smile even when everything feels heavy.
+
+</p>
+
+<p>
+
+Do you remember when you told me that there was **no chance I wouldn't fall in love with you?**
+
+The truth is…
+
+Even before you said that,  
+I already knew.
+
+I knew that one day  
+I would discover what love truly means…
+
+**and it would be with you.**
+
+</p>
+
+<p>
+
+I don't need a perfect life.
+
+I don't need perfect days.
+
+All I want is **one beautiful moment with you…**
+
+again and again…
+
+and again.
+
+</p>
+
+<p>
+
+You are one in a billion,
+
+and somehow you are mine.
+
+</p>
+
+<div class="signature">
+
+Forever yours,
+
+Mohamed ❤️
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+const SECRET_NUMBER = "7"; // CHANGE THIS
+
+
+function checkNumber(){
+
+let input=document.getElementById("numberInput").value;
+
+if(input===SECRET_NUMBER){
+
+document.getElementById("letterBox").style.display="block";
+
+document.getElementById("error").style.display="none";
+
+}
+
+else{
+
+document.getElementById("error").style.display="block";
+
+}
+
+}
+
+
+function openLetter(){
+
+document.getElementById("paper").style.display="block";
+
+confetti({
+
+particleCount:200,
+
+spread:100,
+
+origin:{y:.6}
+
+});
+
+}
+
+
+</script>
+
+</body>
+
+</html>
